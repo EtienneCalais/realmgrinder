@@ -1,0 +1,168 @@
+/* Append these styles to fix CSS and add territory/legend styles */
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Kingdom Territory Map */
+.kingdom-info {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.kingdom-level-display {
+    font-size: 1.25rem;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--color-accent-magic), var(--color-accent-primary));
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    display: inline-block;
+}
+
+.kingdom-map-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kingdom-map-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-height: 800px;
+}
+
+.territory {
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.territory:hover {
+    filter: brightness(1.3);
+    stroke-width: 1 !important;
+}
+
+.territory-icon {
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.territory-count {
+    pointer-events: none;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Legend Panel */
+.legend-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.legend-section h4 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent-secondary);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: var(--spacing-sm);
+}
+
+.legend-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.legend-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+}
+
+.legend-item.has-buildings {
+    border-color: var(--color-accent-magic);
+    background: rgba(157, 78, 221, 0.1);
+}
+
+.legend-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legend-name {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 2px;
+}
+
+.legend-count {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-accent-secondary);
+}
+
+/* Stats Panel (when in left panel) */
+.stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.stat-group {
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.stat-group:last-of-type {
+    border-bottom: none;
+}
+
+.stat-group h4 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent-secondary);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    font-size: 0.9375rem;
+}
+
+.stat-item span:first-child {
+    color: var(--color-text-secondary);
+}
+
+.stat-item span:last-child {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}

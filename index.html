@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royaume Éternel - Jeu Incrémental</title>
+    <meta name="description"
+        content="Développez votre royaume, combattez des ennemis, et réincarnez pour devenir toujours plus puissant">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="territory-styles.css">
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="bg-stars"></div>
+    <div class="bg-gradient"></div>
+
+    <!-- Main Container -->
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-glow">⚔️ Royaume Éternel</span>
+            </h1>
+            <div class="header-stats">
+                <div class="prestige-level">
+                    <span class="stat-label">Réincarnation</span>
+                    <span class="stat-value" id="prestigeLevel">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Resource Bar -->
+        <div class="resource-bar glass-panel">
+            <div class="resource-item">
+                <span class="resource-icon">💰</span>
+                <div class="resource-info">
+                    <span class="resource-label">Or</span>
+                    <span class="resource-value" id="goldValue">0</span>
+                </div>
+                <div class="resource-rate" id="goldRate">+0/s</div>
+            </div>
+
+            <div class="resource-item">
+                <span class="resource-icon">🔮</span>
+                <div class="resource-info">
+                    <span class="resource-label">Mana</span>
+                    <span class="resource-value" id="manaValue">0</span>
+                </div>
+                <div class="resource-rate" id="manaRate">+0/s</div>
+            </div>
+
+            <div class="resource-item">
+                <span class="resource-icon">💎</span>
+                <div class="resource-info">
+                    <span class="resource-label">Gemmes</span>
+                    <span class="resource-value" id="gemsValue">0</span>
+                </div>
+                <div class="resource-rate" id="gemsRate">+0/s</div>
+            </div>
+
+            <div class="resource-item">
+                <span class="resource-icon">🌾</span>
+                <div class="resource-info">
+                    <span class="resource-label">Nourriture</span>
+                    <span class="resource-value" id="foodValue">0</span>
+                </div>
+                <div class="resource-rate" id="foodRate">+0/s</div>
+            </div>
+        </div>
+
+        <!--Main Game Area -->
+        <div class="game-content">
+            <!-- Left Panel - Stats moved here -->
+            <div class="left-panel glass-panel">
+                <div class="panel-header">
+                    <h2>📊 Statistiques</h2>
+                </div>
+                <div class="stats-content">
+                    <div class="stat-group">
+                        <h4>Production</h4>
+                        <div class="stat-item">
+                            <span>Or Total:</span>
+                            <span id="totalGold">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Bâtiments:</span>
+                            <span id="totalBuildings">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-group">
+                        <h4>Combat</h4>
+                        <div class="stat-item">
+                            <span>Ennemis vaincus:</span>
+                            <span id="enemiesKilled">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Boss vaincus:</span>
+                            <span id="bossesKilled">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-group">
+                        <h4>Progression</h4>
+                        <div class="stat-item">
+                            <span>Temps de jeu:</span>
+                            <span id="playTime">0s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Réincarnations:</span>
+                            <span id="totalPrestiges">0</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-block" id="saveBtn">
+                        💾 Sauvegarder
+                    </button>
+                    <button class="btn btn-secondary btn-block" id="settingsBtn">
+                        ⚙️ Paramètres
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Tabs -->
+            <div class="center-panel">
+                <!-- Tab Navigation -->
+                <div class="tab-navigation glass-panel">
+                    <button class="tab-btn active" data-tab="kingdom">🏰 Royaume</button>
+                    <button class="tab-btn" data-tab="buildings">🏗️ Bâtiments</button>
+                    <button class="tab-btn" data-tab="combat">⚔️ Combat</button>
+                    <button class="tab-btn" data-tab="upgrades">⬆️ Améliorations</button>
+                    <button class="tab-btn" data-tab="prestige">✨ Prestige</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content glass-panel">
+                    <!-- Kingdom Tab - NEW! -->
+                    <div class="tab-pane active" id="kingdom-tab">
+                        <h3 class="tab-title">🏰 Votre Royaume</h3>
+                        <div class="kingdom-info">
+                            <div class="kingdom-level-display">
+                                Niveau du Royaume: <span id="kingdomLevelDisplay">1</span>
+                            </div>
+                        </div>
+                        <div class="kingdom-map" id="kingdomMap">
+                            <!-- Territory-based kingdom visualization will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Buildings Tab -->
+                    <div class="tab-pane" id="buildings-tab">
+                        <h3 class="tab-title">Construire votre Royaume</h3>
+                        <div class="building-categories">
+                            <div class="building-category">
+                                <h4 class="category-title">💰 Économie</h4>
+                                <div class="building-list" id="economicBuildings">
+                                    <!-- Buildings will be rendered here -->
+                                </div>
+                            </div>
+
+                            <div class="building-category">
+                                <h4 class="category-title">⚔️ Militaire</h4>
+                                <div class="building-list" id="militaryBuildings">
+                                    <!-- Buildings will be rendered here -->
+                                </div>
+                            </div>
+
+                            <div class="building-category">
+                                <h4 class="category-title">🔮 Magie</h4>
+                                <div class="building-list" id="magicBuildings">
+                                    <!-- Buildings will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Combat Tab -->
+                    <div class="tab-pane" id="combat-tab">
+                        <h3 class="tab-title">Combattre les Ennemis</h3>
+                        <div class="combat-area">
+                            <div class="enemy-display" id="enemyDisplay">
+                                <div class="enemy-info">
+                                    <h4 class="enemy-name" id="enemyName">Gobelin</h4>
+                                    <div class="enemy-level">Niveau <span id="enemyLevel">1</span></div>
+                                </div>
+                                <div class="enemy-sprite" id="enemySprite">👹</div>
+                                <div class="health-bar-container">
+                                    <div class="health-bar">
+                                        <div class="health-bar-fill" id="enemyHealthBar"></div>
+                                    </div>
+                                    <div class="health-text">
+                                        <span id="enemyHealth">100</span> / <span id="enemyMaxHealth">100</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="combat-controls">
+                                <button class="btn btn-primary btn-large" id="attackBtn">
+                                    ⚔️ Attaquer
+                                </button>
+                                <button class="btn btn-secondary" id="autoAttackBtn">
+                                    🔄 Auto Combat: OFF
+                                </button>
+                            </div>
+
+                            <div class="player-stats glass-panel-dark">
+                                <h4>Statistiques du Héros</h4>
+                                <div class="stat-row">
+                                    <span>⚔️ Attaque:</span>
+                                    <span id="playerAttack">10</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>🛡️ Défense:</span>
+                                    <span id="playerDefense">5</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>❤️ Santé:</span>
+                                    <span id="playerHealth">100</span>
+                                </div>
+                            </div>
+
+                            <div class="combat-log" id="combatLog">
+                                <div class="log-entry">Prêt à combattre!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upgrades Tab -->
+                    <div class="tab-pane" id="upgrades-tab">
+                        <h3 class="tab-title">Améliorations Permanentes</h3>
+                        <div class="upgrades-grid" id="upgradesGrid">
+                            <!-- Upgrades will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Prestige Tab -->
+                    <div class="tab-pane" id="prestige-tab">
+                        <h3 class="tab-title">✨ Réincarnation</h3>
+                        <div class="prestige-info glass-panel-dark">
+                            <p class="prestige-description">
+                                Réincarnez votre royaume pour recommencer avec de puissants bonus permanents!
+                            </p>
+                            <div class="prestige-rewards">
+                                <div class="reward-item">
+                                    <span class="reward-icon">⭐</span>
+                                    <div>
+                                        <div class="reward-label">Points de Prestige</div>
+                                        <div class="reward-value" id="nextPrestigePoints">0</div>
+                                    </div>
+                                </div>
+                                <div class="reward-item">
+                                    <span class="reward-icon">📈</span>
+                                    <div>
+                                        <div class="reward-label">Multiplicateur Total</div>
+                                        <div class="reward-value" id="prestigeMultiplier">x1.0</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-prestige btn-large" id="prestigeBtn">
+                                ✨ Réincarner
+                            </button>
+                        </div>
+
+                        <div class="prestige-bonuses">
+                            <h4>Bonus Permanents</h4>
+                            <div id="prestigeBonusesList">
+                                <div class="bonus-item">Aucun bonus pour le moment</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Kingdom Legend -->
+            <div class="right-panel glass-panel">
+                <div class="panel-header">
+                    <h2>🗺️ Légende</h2>
+                </div>
+                <div class="legend-content">
+                    <div class="legend-section">
+                        <h4>💰 Économiques</h4>
+                        <div class="legend-item" data-building="farm">
+                            <span class="legend-icon">🌾</span>
+                            <div>
+                                <div class="legend-name">Ferme</div>
+                                <div class="legend-count" id="legend-farm">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="mine">
+                            <span class="legend-icon">⛏️</span>
+                            <div>
+                                <div class="legend-name">Mine</div>
+                                <div class="legend-count" id="legend-mine">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="sawmill">
+                            <span class="legend-icon">🪓</span>
+                            <div>
+                                <div class="legend-name">Scierie</div>
+                                <div class="legend-count" id="legend-sawmill">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="market">
+                            <span class="legend-icon">🏪</span>
+                            <div>
+                                <div class="legend-name">Marché</div>
+                                <div class="legend-count" id="legend-market">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="legend-section">
+                        <h4>⚔️ Militaires</h4>
+                        <div class="legend-item" data-building="barracks">
+                            <span class="legend-icon">🏰</span>
+                            <div>
+                                <div class="legend-name">Caserne</div>
+                                <div class="legend-count" id="legend-barracks">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="archeryRange">
+                            <span class="legend-icon">🏹</span>
+                            <div>
+                                <div class="legend-name">Champ de Tir</div>
+                                <div class="legend-count" id="legend-archeryRange">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="fortress">
+                            <span class="legend-icon">🛡️</span>
+                            <div>
+                                <div class="legend-name">Forteresse</div>
+                                <div class="legend-count" id="legend-fortress">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="legend-section">
+                        <h4>🔮 Magiques</h4>
+                        <div class="legend-item" data-building="temple">
+                            <span class="legend-icon">⛩️</span>
+                            <div>
+                                <div class="legend-name">Temple</div>
+                                <div class="legend-count" id="legend-temple">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="academy">
+                            <span class="legend-icon">📚</span>
+                            <div>
+                                <div class="legend-name">Académie</div>
+                                <div class="legend-count" id="legend-academy">0</div>
+                            </div>
+                        </div>
+                        <div class="legend-item" data-building="wizard_tower">
+                            <span class="legend-icon">🔮</span>
+                            <div>
+                                <div class="legend-name">Tour de Sorcier</div>
+                                <div class="legend-count" id="legend-wizard_tower">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Damage Numbers Container -->
+    <div id="floatingNumbers"></div>
+
+    <!-- Particle Effects Container -->
+    <div id="particleContainer"></div>
+
+    <!-- Modal for Settings -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>⚙️ Paramètres</h2>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="autoSaveToggle" checked>
+                        Sauvegarde automatique
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="particlesToggle" checked>
+                        Effets de particules
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <button class="btn btn-danger" id="resetBtn">
+                        🗑️ Réinitialiser le jeu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de réinitialisation -->
+    <div id="resetModal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Confirmer la réinitialisation</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">
+                Êtes-vous <strong>absolument sûr</strong> de vouloir réinitialiser complètement le jeu ?
+            </p>
+            <p style="color: #ff6b6b; margin-bottom: 30px;">
+                ⚠️ <strong>Toute votre progression sera définitivement perdue !</strong>
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="confirmResetBtn" class="btn"
+                    style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a); flex: 1; max-width: 200px;">
+                    🗑️ OUI, TOUT SUPPRIMER
+                </button>
+                <button id="cancelResetBtn" class="btn"
+                    style="background: linear-gradient(135deg, #4a90e2, #357abd); flex: 1; max-width: 200px;">
+                    ❌ ANNULER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de prestige -->
+    <div id="prestigeModal" class="modal">
+        <div class="modal-content">
+            <h2>✨ Confirmer la Réincarnation</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">
+                Voulez-vous vraiment <strong>réincarner votre royaume</strong> ?
+            </p>
+            <p style="color: #ffd43b; margin-bottom: 10px;">
+                ⭐ Vous obtiendrez <strong id="prestigePointsToGain">0</strong> points de prestige
+            </p>
+            <p style="color: #ff9999; margin-bottom: 30px; font-size: 0.95rem;">
+                ⚠️ Vos bâtiments, ressources et progression de combat seront réinitialisés<br>
+                (Les gemmes et points de prestige seront conservés)
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="confirmPrestigeBtn" class="btn"
+                    style="background: linear-gradient(135deg, #ffd43b, #f9ca24); color: #2d3436; flex: 1; max-width: 200px;">
+                    ✨ RÉINCARNER
+                </button>
+                <button id="cancelPrestigeBtn" class="btn"
+                    style="background: linear-gradient(135deg, #74b9ff, #0984e3); flex: 1; max-width: 200px;">
+                    ❌ ANNULER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="resources.js"></script>
+    <script src="buildings.js"></script>
+    <script src="combat.js"></script>
+    <script src="prestige.js"></script>
+    <script src="kingdom.js"></script>
+    <script src="territory.js"></script>
+    <script src="animations.js"></script>
+    <script src="ui.js"></script>
+    <script src="ui-territory.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
